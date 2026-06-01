@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="
+           http://www.springframework.org/schema/beans
+           http://www.springframework.org/schema/beans/spring-beans.xsd">
+           <bean id="td" class="com.nit.sbean.TreatmentDetails">
+           <constructor-arg name="consultationFee" value="800"></constructor-arg>
+           <constructor-arg name="medicineCharges" value="2200"></constructor-arg>
+           </bean>
+           
+           <bean id="rd" class="com.nit.sbean.RoomDetails">
+           	<constructor-arg name="roomChargePerDay" value="1500"></constructor-arg>
+           	<constructor-arg name="numberOfDays" value="3"></constructor-arg>
+           </bean>
+           
+           <bean id="hbs" class="com.nit.sbean.HospitalBillingSystem">
+           	<constructor-arg name="treatmentDetails" ref="td"></constructor-arg>
+           	<constructor-arg name="roomDetails" ref="rd"></constructor-arg>
+           	<constructor-arg name="serviceTaxPercentage" value="10"></constructor-arg>
+           </bean>
+</beans>
